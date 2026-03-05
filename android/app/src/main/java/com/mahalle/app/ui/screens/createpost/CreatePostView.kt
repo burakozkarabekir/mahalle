@@ -160,7 +160,7 @@ fun CreatePostView(
             // Title Input Card
             TitleInputCard(
                 title = title,
-                onTitleChanged = { viewModel.updateTitle(it) },
+                onTitleChanged = { if (it.length <= 100) viewModel.updateTitle(it) },
                 modifier = Modifier.padding(horizontal = 16.dp)
             )
             

@@ -17,38 +17,34 @@ import kotlinx.coroutines.launch
 class FeedViewModel(application: Application) : AndroidViewModel(application) {
     private val postRepository = PostRepository.getInstance(application)
     private val locationService = LocationService.getInstance(application)
-    
+
     private val _posts = MutableStateFlow<List<Post>>(emptyList())
     val posts: StateFlow<List<Post>> = _posts.asStateFlow()
-    
+
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
-    
+
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
-    
+
     private val _selectedCategory = MutableStateFlow<PostCategory?>(null)
     val selectedCategory: StateFlow<PostCategory?> = _selectedCategory.asStateFlow()
-    
+
     private val _selectedCity = MutableStateFlow("İstanbul")
     val selectedCity: StateFlow<String> = _selectedCity.asStateFlow()
-    
+
     private val _selectedNeighborhood = MutableStateFlow<String?>(null)
     val selectedNeighborhood: StateFlow<String?> = _selectedNeighborhood.asStateFlow()
-    
+
     init {
-        // Load posts after a delay to ensure database is initialized
-        viewModelScope.launch {
-            kotlinx.coroutines.delay(100)
-            loadPostsByChannel()
-        }
+        loadPostsByChannel()
     }
-    
+
     fun loadPostsByChannel() {
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
-            
+
             try {
                 var fetchedPosts = if (_selectedNeighborhood.value != null) {
                     postRepository.fetchPostsByChannel(
@@ -58,12 +54,19 @@ class FeedViewModel(application: Application) : AndroidViewModel(application) {
                 } else {
                     postRepository.fetchPostsByCity(city = _selectedCity.value)
                 }
-                
+
                 // Filter by category if selected
                 _selectedCategory.value?.let { category ->
                     fetchedPosts = fetchedPosts.filter { it.category == category }
                 }
-                
+
+                // Filter out posts from blocked users
+                val prefs = getApplication<Application>().getSharedPreferences("blocked_users", 0)
+                val blockedIds = prefs.getStringSet("blocked_ids", emptySet()) ?: emptySet()
+                if (blockedIds.isNotEmpty()) {
+                    fetchedPosts = fetchedPosts.filter { it.userId !in blockedIds }
+                }
+
                 _posts.value = fetchedPosts
             } catch (e: Exception) {
                 _errorMessage.value = e.message
@@ -72,26 +75,26 @@ class FeedViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-    
+
     fun refresh() {
         loadPostsByChannel()
     }
-    
+
     fun selectCategory(category: PostCategory?) {
         _selectedCategory.value = category
         loadPostsByChannel()
     }
-    
+
     fun updateCity(city: String) {
         _selectedCity.value = city
         loadPostsByChannel()
     }
-    
+
     fun updateNeighborhood(neighborhood: String?) {
         _selectedNeighborhood.value = neighborhood
         loadPostsByChannel()
     }
-    
+
     fun upvote(postId: String) {
         viewModelScope.launch {
             try {

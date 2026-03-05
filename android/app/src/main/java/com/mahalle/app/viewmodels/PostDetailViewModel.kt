@@ -6,11 +6,13 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahalle.app.data.models.Comment
 import com.mahalle.app.data.models.Post
+import com.mahalle.app.data.remote.FirebaseManager
 import com.mahalle.app.repositories.CommentRepository
 import com.mahalle.app.repositories.PostRepository
 import com.mahalle.app.services.LocationService
 import com.mahalle.app.services.UserIdentityService
 import com.mahalle.app.utils.Distance
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -21,34 +23,34 @@ class PostDetailViewModel(application: Application, post: Post) : AndroidViewMod
     private val postRepository = PostRepository.getInstance(application)
     private val locationService = LocationService.getInstance(application)
     private val userIdentityService = UserIdentityService.getInstance(application)
-    
+
     private val _post = MutableStateFlow(post)
     val post: StateFlow<Post> = _post.asStateFlow()
-    
+
     private val _comments = MutableStateFlow<List<Comment>>(emptyList())
     val comments: StateFlow<List<Comment>> = _comments.asStateFlow()
-    
+
     private val _newCommentText = MutableStateFlow("")
     val newCommentText: StateFlow<String> = _newCommentText.asStateFlow()
-    
+
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
-    
+
     private val _errorMessage = MutableStateFlow<String?>(null)
     val errorMessage: StateFlow<String?> = _errorMessage.asStateFlow()
-    
+
     private val _distance = MutableStateFlow<Double?>(null)
     val distance: StateFlow<Double?> = _distance.asStateFlow()
-    
+
     init {
         updateDistance()
     }
-    
+
     fun loadComments() {
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
-            
+
             try {
                 _comments.value = commentRepository.fetchComments(_post.value.id)
             } catch (e: Exception) {
@@ -58,15 +60,15 @@ class PostDetailViewModel(application: Application, post: Post) : AndroidViewMod
             }
         }
     }
-    
+
     fun addComment() {
         val text = _newCommentText.value.trim()
         if (text.isEmpty()) return
-        
+
         viewModelScope.launch {
             _isLoading.value = true
             _errorMessage.value = null
-            
+
             try {
                 val userId = userIdentityService.getOrCreateUserId()
                 val comment = Comment(
@@ -76,7 +78,7 @@ class PostDetailViewModel(application: Application, post: Post) : AndroidViewMod
                     body = text,
                     createdAt = java.util.Date()
                 )
-                
+
                 val newComment = commentRepository.createComment(comment)
                 _comments.value = _comments.value + newComment
                 _newCommentText.value = ""
@@ -87,7 +89,7 @@ class PostDetailViewModel(application: Application, post: Post) : AndroidViewMod
             }
         }
     }
-    
+
     fun upvote() {
         viewModelScope.launch {
             try {
@@ -96,33 +98,54 @@ class PostDetailViewModel(application: Application, post: Post) : AndroidViewMod
                     _post.value = _post.value.copy(upvotes = _post.value.upvotes + 1)
                 } else {
                     _errorMessage.value = "Bu gönderiyi zaten beğendin"
+                    clearErrorAfterDelay()
                 }
             } catch (e: Exception) {
                 _errorMessage.value = e.message
             }
         }
     }
-    
-    fun report() {
+
+    fun report(reason: String = "Uygunsuz içerik") {
         viewModelScope.launch {
             try {
-                // TODO: Implement report functionality
-                _errorMessage.value = "Gönderi şikayet edildi"
+                FirebaseManager.reportPost(_post.value.id, reason)
+                _post.value = _post.value.copy(reports = _post.value.reports + 1)
+                _errorMessage.value = "Gönderi şikayet edildi. Teşekkürler."
+                clearErrorAfterDelay()
             } catch (e: Exception) {
-                _errorMessage.value = e.message
+                _errorMessage.value = "Şikayet gönderilemedi: ${e.localizedMessage ?: "hata"}"
             }
         }
     }
-    
+
     fun blockUser() {
-        // TODO: Implement block functionality
-        _errorMessage.value = "Kullanıcı engellendi"
+        viewModelScope.launch {
+            try {
+                // Store blocked user ID locally via SharedPreferences
+                val prefs = getApplication<Application>().getSharedPreferences("blocked_users", 0)
+                val blocked = prefs.getStringSet("blocked_ids", mutableSetOf())?.toMutableSet() ?: mutableSetOf()
+                blocked.add(_post.value.userId)
+                prefs.edit().putStringSet("blocked_ids", blocked).apply()
+                _errorMessage.value = "Kullanıcı engellendi"
+                clearErrorAfterDelay()
+            } catch (e: Exception) {
+                _errorMessage.value = "Engelleme başarısız: ${e.localizedMessage ?: "hata"}"
+            }
+        }
     }
-    
+
     fun updateCommentText(text: String) {
         _newCommentText.value = text
     }
-    
+
+    private fun clearErrorAfterDelay() {
+        viewModelScope.launch {
+            delay(3000)
+            _errorMessage.value = null
+        }
+    }
+
     private fun updateDistance() {
         viewModelScope.launch {
             try {

@@ -107,7 +107,7 @@ fun MapScreen(
                             },
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.textButtonColors(
-                                containerColor = if (selectedIndex == 0) Color(0xFF007AFF) else Color.Transparent,
+                                containerColor = if (selectedIndex == 0) MaterialTheme.colorScheme.primary else Color.Transparent,
                                 contentColor = if (selectedIndex == 0) Color.White else MaterialTheme.colorScheme.onSurface
                             )
                         ) {
@@ -122,7 +122,7 @@ fun MapScreen(
                             },
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.textButtonColors(
-                                containerColor = if (selectedIndex == 1) Color(0xFF007AFF) else Color.Transparent,
+                                containerColor = if (selectedIndex == 1) MaterialTheme.colorScheme.primary else Color.Transparent,
                                 contentColor = if (selectedIndex == 1) Color.White else MaterialTheme.colorScheme.onSurface
                             )
                         ) {
@@ -210,7 +210,7 @@ fun MapScreen(
         ) {
             FloatingActionButton(
                 onClick = onCreatePostClick,
-                containerColor = Color(0xFF007AFF), // iOS blue
+                containerColor = MaterialTheme.colorScheme.primary, // iOS blue
                 contentColor = Color.White,
                 modifier = Modifier
                     .size(56.dp)

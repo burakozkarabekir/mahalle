@@ -131,12 +131,12 @@ fun PostCard(
                             imageVector = Icons.Default.ThumbUp,
                             contentDescription = null,
                             modifier = Modifier.size(14.dp),
-                            tint = Color(0xFF007AFF)
+                            tint = MaterialTheme.colorScheme.primary
                         )
                         Text(
                             text = "${post.upvotes}",
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF007AFF)
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 }

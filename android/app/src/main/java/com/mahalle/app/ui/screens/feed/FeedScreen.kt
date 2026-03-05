@@ -104,7 +104,7 @@ fun FeedScreen(
                             // Category filter - iOS .padding(.top, 8)
                             CategoryFilter(
                                 selectedCategory = selectedCategory,
-                                categories = PostCategory.values().toList(),
+                                categories = PostCategory.entries,
                                 onCategorySelected = { category ->
                                     viewModel.selectCategory(category)
                                 }
@@ -172,7 +172,7 @@ fun FeedScreen(
                 ) {
                     FloatingActionButton(
                         onClick = onCreatePostClick,
-                        containerColor = Color(0xFF007AFF), // iOS blue
+                        containerColor = MaterialTheme.colorScheme.primary,
                         contentColor = Color.White,
                         modifier = Modifier
                             .size(56.dp)

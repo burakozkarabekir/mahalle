@@ -43,7 +43,7 @@ fun ChannelSelector(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
-                    Color(0xFFF2F2F7), // iOS systemGray6
+                    MaterialTheme.colorScheme.surfaceVariant,
                     shape = RoundedCornerShape(12.dp)
                 )
                 .padding(16.dp),
@@ -54,11 +54,11 @@ fun ChannelSelector(
             Icon(
                 imageVector = Icons.Default.LocationOn,
                 contentDescription = null,
-                tint = Color(0xFF007AFF), // iOS blue
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp)
             )
-            
-            // City button - iOS Button + HStack + Text + Image(systemName: "chevron.down")
+
+            // City button
             TextButton(
                 onClick = { showCityPicker = true },
                 contentPadding = PaddingValues(0.dp),
@@ -121,7 +121,7 @@ fun ChannelSelector(
                     onClick = { showNeighborhoodPicker = true },
                     contentPadding = PaddingValues(0.dp),
                     colors = ButtonDefaults.textButtonColors(
-                        contentColor = Color(0xFF007AFF) // iOS blue
+                        contentColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
                     Text(
@@ -205,12 +205,12 @@ fun CityPickerSheet(
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
-                            tint = Color(0xFF007AFF), // iOS blue
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                 }
-                Divider()
+                HorizontalDivider()
             }
         }
     }
@@ -258,7 +258,7 @@ fun NeighborhoodPickerSheet(
                     Icon(
                         imageVector = Icons.Default.Check,
                         contentDescription = null,
-                        tint = Color(0xFF007AFF), // iOS blue
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -283,12 +283,12 @@ fun NeighborhoodPickerSheet(
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = null,
-                            tint = Color(0xFF007AFF), // iOS blue
+                            tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
                     }
                 }
-                Divider()
+                HorizontalDivider()
             }
         }
     }

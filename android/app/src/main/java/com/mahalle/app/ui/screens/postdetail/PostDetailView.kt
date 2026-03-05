@@ -54,6 +54,7 @@ fun PostDetailView(
     val errorMessage by viewModel.errorMessage.collectAsState()
     
     var showReportAlert by rememberSaveable { mutableStateOf(false) }
+    var selectedReportReason by rememberSaveable { mutableStateOf("Uygunsuz içerik") }
     var showBlockAlert by rememberSaveable { mutableStateOf(false) }
     var showMenu by rememberSaveable { mutableStateOf(false) }
     
@@ -271,14 +272,44 @@ fun PostDetailView(
     
     // Alerts
     if (showReportAlert) {
+        val reportReasons = listOf(
+            "Spam",
+            "Uygunsuz içerik",
+            "Nefret söylemi",
+            "Yanlış bilgi",
+            "Taciz"
+        )
         AlertDialog(
             onDismissRequest = { showReportAlert = false },
             title = { Text("Gönderiyi Şikayet Et") },
-            text = { Text("Bu gönderiyi şikayet etmek istediğinize emin misiniz?") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text("Şikayet nedenini seçin:", style = MaterialTheme.typography.bodyMedium)
+                    Spacer(modifier = Modifier.height(8.dp))
+                    reportReasons.forEach { reason ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            RadioButton(
+                                selected = selectedReportReason == reason,
+                                onClick = { selectedReportReason = reason }
+                            )
+                            Text(
+                                text = reason,
+                                modifier = Modifier.padding(start = 8.dp),
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
+                }
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
-                        viewModel.report()
+                        viewModel.report(selectedReportReason)
                         showReportAlert = false
                     },
                     colors = ButtonDefaults.textButtonColors(
