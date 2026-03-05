@@ -1,0 +1,474 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.mahalle.app"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="34" />
+10
+11    <!-- Permissions -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:6:5-67
+12-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:6:22-64
+13    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+13-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:7:5-79
+13-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:7:22-76
+14    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+14-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:8:5-81
+14-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:8:22-78
+15    <uses-permission
+15-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:9:5-11:38
+16        android:name="android.permission.READ_EXTERNAL_STORAGE"
+16-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:10:9-64
+17        android:maxSdkVersion="32" />
+17-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:11:9-35
+18    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+18-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:12:5-76
+18-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:12:22-73
+19    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+19-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:13:5-77
+19-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:13:22-74
+20
+21    <!-- Include required permissions for Google Maps API to run. -->
+22    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+22-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:23:5-79
+22-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:23:22-76
+23
+24    <uses-feature
+24-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:26:5-28:35
+25        android:glEsVersion="0x00020000"
+25-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:27:9-41
+26        android:required="true" />
+26-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:28:9-32
+27
+28    <queries>
+28-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:30:5-34:15
+29
+30        <!-- Needs to be explicitly declared on Android R+ -->
+31        <package android:name="com.google.android.apps.maps" />
+31-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:33:9-64
+31-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:33:18-61
+32    </queries>
+33
+34    <uses-permission android:name="android.permission.WAKE_LOCK" />
+34-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:24:5-68
+34-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:24:22-65
+35    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+35-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:25:5-79
+35-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:25:22-76
+36    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+36-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:26:5-88
+36-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:26:22-85
+37    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" /> <!-- Required by older versions of Google Play services to create IID tokens -->
+37-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:27:5-82
+37-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:27:22-79
+38    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+38-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:26:5-82
+38-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:26:22-79
+39    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+39-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:26:5-110
+39-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:26:22-107
+40
+41    <permission
+41-->[androidx.core:core:1.12.0] /Users/bozkarabekir/.gradle/caches/transforms-4/e062f0434b3de20cc5f80984575909ff/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+42        android:name="com.mahalle.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+42-->[androidx.core:core:1.12.0] /Users/bozkarabekir/.gradle/caches/transforms-4/e062f0434b3de20cc5f80984575909ff/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+43        android:protectionLevel="signature" />
+43-->[androidx.core:core:1.12.0] /Users/bozkarabekir/.gradle/caches/transforms-4/e062f0434b3de20cc5f80984575909ff/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+44
+45    <uses-permission android:name="com.mahalle.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+45-->[androidx.core:core:1.12.0] /Users/bozkarabekir/.gradle/caches/transforms-4/e062f0434b3de20cc5f80984575909ff/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+45-->[androidx.core:core:1.12.0] /Users/bozkarabekir/.gradle/caches/transforms-4/e062f0434b3de20cc5f80984575909ff/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+46
+47    <application
+47-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:15:5-40:19
+48        android:name="com.mahalle.app.MahalleApplication"
+48-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:16:9-43
+49        android:allowBackup="true"
+49-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:17:9-35
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.12.0] /Users/bozkarabekir/.gradle/caches/transforms-4/e062f0434b3de20cc5f80984575909ff/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+51        android:extractNativeLibs="false"
+52        android:icon="@mipmap/ic_launcher"
+52-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:18:9-43
+53        android:label="@string/app_name"
+53-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:19:9-41
+54        android:roundIcon="@mipmap/ic_launcher_round"
+54-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:20:9-54
+55        android:supportsRtl="true"
+55-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:21:9-35
+56        android:theme="@style/Theme.Mahalle" >
+56-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:22:9-45
+57
+58        <!-- Google Maps API Key -->
+59        <meta-data
+59-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:26:9-28:54
+60            android:name="com.google.android.geo.API_KEY"
+60-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:27:13-58
+61            android:value="@string/google_maps_key" />
+61-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:28:13-52
+62
+63        <activity
+63-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:30:9-38:20
+64            android:name="com.mahalle.app.MainActivity"
+64-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:31:13-41
+65            android:exported="true"
+65-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:32:13-36
+66            android:theme="@style/Theme.Mahalle" >
+66-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:33:13-49
+67            <intent-filter>
+67-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:34:13-37:29
+68                <action android:name="android.intent.action.MAIN" />
+68-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:35:17-69
+68-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:35:25-66
+69
+70                <category android:name="android.intent.category.LAUNCHER" />
+70-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:36:17-77
+70-->/Users/bozkarabekir/Mahalle/android/app/src/main/AndroidManifest.xml:36:27-74
+71            </intent-filter>
+72        </activity>
+73
+74        <!-- Needs to be explicitly declared on P+ -->
+75        <uses-library
+75-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:39:9-41:40
+76            android:name="org.apache.http.legacy"
+76-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:40:13-50
+77            android:required="false" />
+77-->[com.google.android.gms:play-services-maps:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/6ae478f686c7a4ff43419c8ccddd5f41/transformed/jetified-play-services-maps-18.2.0/AndroidManifest.xml:41:13-37
+78
+79        <service
+79-->[com.google.firebase:firebase-storage-ktx:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/4e881eb5df140b469d7c6d0edf1bf917/transformed/jetified-firebase-storage-ktx-21.0.1/AndroidManifest.xml:9:9-15:19
+80            android:name="com.google.firebase.components.ComponentDiscoveryService"
+80-->[com.google.firebase:firebase-storage-ktx:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/4e881eb5df140b469d7c6d0edf1bf917/transformed/jetified-firebase-storage-ktx-21.0.1/AndroidManifest.xml:10:13-84
+81            android:directBootAware="true"
+81-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:32:13-43
+82            android:exported="false" >
+82-->[com.google.firebase:firebase-storage-ktx:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/4e881eb5df140b469d7c6d0edf1bf917/transformed/jetified-firebase-storage-ktx-21.0.1/AndroidManifest.xml:11:13-37
+83            <meta-data
+83-->[com.google.firebase:firebase-storage-ktx:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/4e881eb5df140b469d7c6d0edf1bf917/transformed/jetified-firebase-storage-ktx-21.0.1/AndroidManifest.xml:12:13-14:85
+84                android:name="com.google.firebase.components:com.google.firebase.storage.ktx.FirebaseStorageLegacyRegistrar"
+84-->[com.google.firebase:firebase-storage-ktx:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/4e881eb5df140b469d7c6d0edf1bf917/transformed/jetified-firebase-storage-ktx-21.0.1/AndroidManifest.xml:13:17-125
+85                android:value="com.google.firebase.components.ComponentRegistrar" />
+85-->[com.google.firebase:firebase-storage-ktx:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/4e881eb5df140b469d7c6d0edf1bf917/transformed/jetified-firebase-storage-ktx-21.0.1/AndroidManifest.xml:14:17-82
+86            <meta-data
+86-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/e67ca4bb78081c67c30bc946ca781ed1/transformed/jetified-firebase-firestore-ktx-25.1.1/AndroidManifest.xml:12:13-14:85
+87                android:name="com.google.firebase.components:com.google.firebase.firestore.ktx.FirebaseFirestoreLegacyRegistrar"
+87-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/e67ca4bb78081c67c30bc946ca781ed1/transformed/jetified-firebase-firestore-ktx-25.1.1/AndroidManifest.xml:13:17-129
+88                android:value="com.google.firebase.components.ComponentRegistrar" />
+88-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/e67ca4bb78081c67c30bc946ca781ed1/transformed/jetified-firebase-firestore-ktx-25.1.1/AndroidManifest.xml:14:17-82
+89            <meta-data
+89-->[com.google.firebase:firebase-messaging-ktx:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/1155e55e6dd47d3a0dc05d95cc07f2b6/transformed/jetified-firebase-messaging-ktx-24.1.0/AndroidManifest.xml:26:13-28:85
+90                android:name="com.google.firebase.components:com.google.firebase.messaging.ktx.FirebaseMessagingLegacyRegistrar"
+90-->[com.google.firebase:firebase-messaging-ktx:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/1155e55e6dd47d3a0dc05d95cc07f2b6/transformed/jetified-firebase-messaging-ktx-24.1.0/AndroidManifest.xml:27:17-129
+91                android:value="com.google.firebase.components.ComponentRegistrar" />
+91-->[com.google.firebase:firebase-messaging-ktx:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/1155e55e6dd47d3a0dc05d95cc07f2b6/transformed/jetified-firebase-messaging-ktx-24.1.0/AndroidManifest.xml:28:17-82
+92            <meta-data
+92-->[com.google.firebase:firebase-storage:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/1435f24fa54d1b182a8809f677210a88/transformed/jetified-firebase-storage-21.0.1/AndroidManifest.xml:30:13-32:85
+93                android:name="com.google.firebase.components:com.google.firebase.storage.FirebaseStorageKtxRegistrar"
+93-->[com.google.firebase:firebase-storage:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/1435f24fa54d1b182a8809f677210a88/transformed/jetified-firebase-storage-21.0.1/AndroidManifest.xml:31:17-118
+94                android:value="com.google.firebase.components.ComponentRegistrar" />
+94-->[com.google.firebase:firebase-storage:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/1435f24fa54d1b182a8809f677210a88/transformed/jetified-firebase-storage-21.0.1/AndroidManifest.xml:32:17-82
+95            <meta-data
+95-->[com.google.firebase:firebase-storage:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/1435f24fa54d1b182a8809f677210a88/transformed/jetified-firebase-storage-21.0.1/AndroidManifest.xml:33:13-35:85
+96                android:name="com.google.firebase.components:com.google.firebase.storage.StorageRegistrar"
+96-->[com.google.firebase:firebase-storage:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/1435f24fa54d1b182a8809f677210a88/transformed/jetified-firebase-storage-21.0.1/AndroidManifest.xml:34:17-107
+97                android:value="com.google.firebase.components.ComponentRegistrar" />
+97-->[com.google.firebase:firebase-storage:21.0.1] /Users/bozkarabekir/.gradle/caches/transforms-4/1435f24fa54d1b182a8809f677210a88/transformed/jetified-firebase-storage-21.0.1/AndroidManifest.xml:35:17-82
+98            <meta-data
+98-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:37:13-39:85
+99                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+99-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:38:17-139
+100                android:value="com.google.firebase.components.ComponentRegistrar" />
+100-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:39:17-82
+101            <meta-data
+101-->[com.google.firebase:firebase-firestore:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8d950e4560243241e49ce56177349d77/transformed/jetified-firebase-firestore-25.1.1/AndroidManifest.xml:17:13-19:85
+102                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+102-->[com.google.firebase:firebase-firestore:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8d950e4560243241e49ce56177349d77/transformed/jetified-firebase-firestore-25.1.1/AndroidManifest.xml:18:17-122
+103                android:value="com.google.firebase.components.ComponentRegistrar" />
+103-->[com.google.firebase:firebase-firestore:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8d950e4560243241e49ce56177349d77/transformed/jetified-firebase-firestore-25.1.1/AndroidManifest.xml:19:17-82
+104            <meta-data
+104-->[com.google.firebase:firebase-firestore:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8d950e4560243241e49ce56177349d77/transformed/jetified-firebase-firestore-25.1.1/AndroidManifest.xml:20:13-22:85
+105                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+105-->[com.google.firebase:firebase-firestore:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8d950e4560243241e49ce56177349d77/transformed/jetified-firebase-firestore-25.1.1/AndroidManifest.xml:21:17-111
+106                android:value="com.google.firebase.components.ComponentRegistrar" />
+106-->[com.google.firebase:firebase-firestore:25.1.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8d950e4560243241e49ce56177349d77/transformed/jetified-firebase-firestore-25.1.1/AndroidManifest.xml:22:17-82
+107            <meta-data
+107-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:57:13-59:85
+108                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+108-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:58:17-122
+109                android:value="com.google.firebase.components.ComponentRegistrar" />
+109-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:59:17-82
+110            <meta-data
+110-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:60:13-62:85
+111                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+111-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:61:17-119
+112                android:value="com.google.firebase.components.ComponentRegistrar" />
+112-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:62:17-82
+113            <meta-data
+113-->[com.google.firebase:firebase-appcheck:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0a24278c76cfa51c2dbac1ade6c311e5/transformed/jetified-firebase-appcheck-18.0.0/AndroidManifest.xml:25:13-27:85
+114                android:name="com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckKtxRegistrar"
+114-->[com.google.firebase:firebase-appcheck:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0a24278c76cfa51c2dbac1ade6c311e5/transformed/jetified-firebase-appcheck-18.0.0/AndroidManifest.xml:26:17-120
+115                android:value="com.google.firebase.components.ComponentRegistrar" />
+115-->[com.google.firebase:firebase-appcheck:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0a24278c76cfa51c2dbac1ade6c311e5/transformed/jetified-firebase-appcheck-18.0.0/AndroidManifest.xml:27:17-82
+116            <meta-data
+116-->[com.google.firebase:firebase-appcheck:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0a24278c76cfa51c2dbac1ade6c311e5/transformed/jetified-firebase-appcheck-18.0.0/AndroidManifest.xml:28:13-30:85
+117                android:name="com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckRegistrar"
+117-->[com.google.firebase:firebase-appcheck:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0a24278c76cfa51c2dbac1ade6c311e5/transformed/jetified-firebase-appcheck-18.0.0/AndroidManifest.xml:29:17-117
+118                android:value="com.google.firebase.components.ComponentRegistrar" />
+118-->[com.google.firebase:firebase-appcheck:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0a24278c76cfa51c2dbac1ade6c311e5/transformed/jetified-firebase-appcheck-18.0.0/AndroidManifest.xml:30:17-82
+119            <meta-data
+119-->[com.google.firebase:firebase-installations:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/d468094e598299c419ef1575de309b55/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:15:13-17:85
+120                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+120-->[com.google.firebase:firebase-installations:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/d468094e598299c419ef1575de309b55/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:16:17-130
+121                android:value="com.google.firebase.components.ComponentRegistrar" />
+121-->[com.google.firebase:firebase-installations:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/d468094e598299c419ef1575de309b55/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:17:17-82
+122            <meta-data
+122-->[com.google.firebase:firebase-installations:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/d468094e598299c419ef1575de309b55/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:18:13-20:85
+123                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+123-->[com.google.firebase:firebase-installations:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/d468094e598299c419ef1575de309b55/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:19:17-127
+124                android:value="com.google.firebase.components.ComponentRegistrar" />
+124-->[com.google.firebase:firebase-installations:18.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/d468094e598299c419ef1575de309b55/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:20:17-82
+125            <meta-data
+125-->[com.google.firebase:firebase-common-ktx:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/f9fbc7c32bc66913fa647642a3f4f338/transformed/jetified-firebase-common-ktx-21.0.0/AndroidManifest.xml:12:13-14:85
+126                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+126-->[com.google.firebase:firebase-common-ktx:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/f9fbc7c32bc66913fa647642a3f4f338/transformed/jetified-firebase-common-ktx-21.0.0/AndroidManifest.xml:13:17-116
+127                android:value="com.google.firebase.components.ComponentRegistrar" />
+127-->[com.google.firebase:firebase-common-ktx:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/f9fbc7c32bc66913fa647642a3f4f338/transformed/jetified-firebase-common-ktx-21.0.0/AndroidManifest.xml:14:17-82
+128            <meta-data
+128-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:35:13-37:85
+129                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+129-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:36:17-109
+130                android:value="com.google.firebase.components.ComponentRegistrar" />
+130-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:37:17-82
+131            <meta-data
+131-->[com.google.firebase:firebase-datatransport:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/2648f20921034c459b6e518d223b09c6/transformed/jetified-firebase-datatransport-18.2.0/AndroidManifest.xml:25:13-27:85
+132                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+132-->[com.google.firebase:firebase-datatransport:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/2648f20921034c459b6e518d223b09c6/transformed/jetified-firebase-datatransport-18.2.0/AndroidManifest.xml:26:17-115
+133                android:value="com.google.firebase.components.ComponentRegistrar" />
+133-->[com.google.firebase:firebase-datatransport:18.2.0] /Users/bozkarabekir/.gradle/caches/transforms-4/2648f20921034c459b6e518d223b09c6/transformed/jetified-firebase-datatransport-18.2.0/AndroidManifest.xml:27:17-82
+134        </service>
+135
+136        <property
+136-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:30:9-32:61
+137            android:name="android.adservices.AD_SERVICES_CONFIG"
+137-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:31:13-65
+138            android:resource="@xml/ga_ad_services_config" />
+138-->[com.google.android.gms:play-services-measurement-api:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/392901f2c492fb8df3f43a2d33f78547/transformed/jetified-play-services-measurement-api-22.1.2/AndroidManifest.xml:32:13-58
+139
+140        <receiver
+140-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:29:9-40:20
+141            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+141-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:30:13-78
+142            android:exported="true"
+142-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:31:13-36
+143            android:permission="com.google.android.c2dm.permission.SEND" >
+143-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:32:13-73
+144            <intent-filter>
+144-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:33:13-35:29
+145                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+145-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:34:17-81
+145-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:34:25-78
+146            </intent-filter>
+147
+148            <meta-data
+148-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:37:13-39:40
+149                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+149-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:38:17-92
+150                android:value="true" />
+150-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:39:17-37
+151        </receiver>
+152        <!--
+153             FirebaseMessagingService performs security checks at runtime,
+154             but set to not exported to explicitly avoid allowing another app to call it.
+155        -->
+156        <service
+156-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:46:9-53:19
+157            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+157-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:47:13-82
+158            android:directBootAware="true"
+158-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:48:13-43
+159            android:exported="false" >
+159-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:49:13-37
+160            <intent-filter android:priority="-500" >
+160-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:50:13-52:29
+160-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:50:28-51
+161                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+161-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:51:17-78
+161-->[com.google.firebase:firebase-messaging:24.1.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0adef14774a482b31fc9669cda6dfda4/transformed/jetified-firebase-messaging-24.1.0/AndroidManifest.xml:51:25-75
+162            </intent-filter>
+163        </service>
+164
+165        <provider
+165-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:23:9-28:39
+166            android:name="com.google.firebase.provider.FirebaseInitProvider"
+166-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:24:13-77
+167            android:authorities="com.mahalle.app.firebaseinitprovider"
+167-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:25:13-72
+168            android:directBootAware="true"
+168-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:26:13-43
+169            android:exported="false"
+169-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:27:13-37
+170            android:initOrder="100" />
+170-->[com.google.firebase:firebase-common:21.0.0] /Users/bozkarabekir/.gradle/caches/transforms-4/7fad50e4a88bd2458ed5a94114036b4d/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:28:13-36
+171
+172        <receiver
+172-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:29:9-33:20
+173            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+173-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:30:13-85
+174            android:enabled="true"
+174-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:31:13-35
+175            android:exported="false" >
+175-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:32:13-37
+176        </receiver>
+177
+178        <service
+178-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:35:9-38:40
+179            android:name="com.google.android.gms.measurement.AppMeasurementService"
+179-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:36:13-84
+180            android:enabled="true"
+180-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:37:13-35
+181            android:exported="false" />
+181-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:38:13-37
+182        <service
+182-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:39:9-43:72
+183            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+183-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:40:13-87
+184            android:enabled="true"
+184-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:41:13-35
+185            android:exported="false"
+185-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:42:13-37
+186            android:permission="android.permission.BIND_JOB_SERVICE" />
+186-->[com.google.android.gms:play-services-measurement:22.1.2] /Users/bozkarabekir/.gradle/caches/transforms-4/7a378c39c45aa124463bbead0f48964f/transformed/jetified-play-services-measurement-22.1.2/AndroidManifest.xml:43:13-69
+187
+188        <provider
+188-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+189            android:name="androidx.startup.InitializationProvider"
+189-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:25:13-67
+190            android:authorities="com.mahalle.app.androidx-startup"
+190-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:26:13-68
+191            android:exported="false" >
+191-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:27:13-37
+192            <meta-data
+192-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+193                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+193-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:30:17-75
+194                android:value="androidx.startup" />
+194-->[androidx.emoji2:emoji2:1.3.0] /Users/bozkarabekir/.gradle/caches/transforms-4/dabbb13578794aee53cfb3074ada85cd/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:31:17-49
+195            <meta-data
+195-->[androidx.lifecycle:lifecycle-process:2.7.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0d95d6c9ca706b6a6bd97f544d55b6a2/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:29:13-31:52
+196                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+196-->[androidx.lifecycle:lifecycle-process:2.7.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0d95d6c9ca706b6a6bd97f544d55b6a2/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:30:17-78
+197                android:value="androidx.startup" />
+197-->[androidx.lifecycle:lifecycle-process:2.7.0] /Users/bozkarabekir/.gradle/caches/transforms-4/0d95d6c9ca706b6a6bd97f544d55b6a2/transformed/jetified-lifecycle-process-2.7.0/AndroidManifest.xml:31:17-49
+198            <meta-data
+198-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+199                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+199-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+200                android:value="androidx.startup" />
+200-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+201        </provider>
+202
+203        <service
+203-->[androidx.room:room-runtime:2.6.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8a67a35f3b79a1ebfa423b9943e0f5b8/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+204            android:name="androidx.room.MultiInstanceInvalidationService"
+204-->[androidx.room:room-runtime:2.6.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8a67a35f3b79a1ebfa423b9943e0f5b8/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+205            android:directBootAware="true"
+205-->[androidx.room:room-runtime:2.6.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8a67a35f3b79a1ebfa423b9943e0f5b8/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+206            android:exported="false" />
+206-->[androidx.room:room-runtime:2.6.1] /Users/bozkarabekir/.gradle/caches/transforms-4/8a67a35f3b79a1ebfa423b9943e0f5b8/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+207
+208        <uses-library
+208-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] /Users/bozkarabekir/.gradle/caches/transforms-4/592a6a7fa74ae253a9f141f439f225fe/transformed/jetified-ads-adservices-1.0.0-beta05/AndroidManifest.xml:23:9-25:40
+209            android:name="android.ext.adservices"
+209-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] /Users/bozkarabekir/.gradle/caches/transforms-4/592a6a7fa74ae253a9f141f439f225fe/transformed/jetified-ads-adservices-1.0.0-beta05/AndroidManifest.xml:24:13-50
+210            android:required="false" />
+210-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] /Users/bozkarabekir/.gradle/caches/transforms-4/592a6a7fa74ae253a9f141f439f225fe/transformed/jetified-ads-adservices-1.0.0-beta05/AndroidManifest.xml:25:13-37
+211
+212        <activity
+212-->[com.google.android.gms:play-services-base:18.5.0] /Users/bozkarabekir/.gradle/caches/transforms-4/82913841c1ea6ec6b78286e53e3e0e62/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+213            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+213-->[com.google.android.gms:play-services-base:18.5.0] /Users/bozkarabekir/.gradle/caches/transforms-4/82913841c1ea6ec6b78286e53e3e0e62/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+214            android:exported="false"
+214-->[com.google.android.gms:play-services-base:18.5.0] /Users/bozkarabekir/.gradle/caches/transforms-4/82913841c1ea6ec6b78286e53e3e0e62/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+215            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+215-->[com.google.android.gms:play-services-base:18.5.0] /Users/bozkarabekir/.gradle/caches/transforms-4/82913841c1ea6ec6b78286e53e3e0e62/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+216
+217        <meta-data
+217-->[com.google.android.gms:play-services-basement:18.4.0] /Users/bozkarabekir/.gradle/caches/transforms-4/35e8b6a6d4bd7b0d973f51c602dbdf4b/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+218            android:name="com.google.android.gms.version"
+218-->[com.google.android.gms:play-services-basement:18.4.0] /Users/bozkarabekir/.gradle/caches/transforms-4/35e8b6a6d4bd7b0d973f51c602dbdf4b/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+219            android:value="@integer/google_play_services_version" />
+219-->[com.google.android.gms:play-services-basement:18.4.0] /Users/bozkarabekir/.gradle/caches/transforms-4/35e8b6a6d4bd7b0d973f51c602dbdf4b/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+220
+221        <receiver
+221-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+222            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+222-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+223            android:directBootAware="false"
+223-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+224            android:enabled="true"
+224-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+225            android:exported="true"
+225-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+226            android:permission="android.permission.DUMP" >
+226-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+227            <intent-filter>
+227-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+228                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+228-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+228-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+229            </intent-filter>
+230            <intent-filter>
+230-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+231                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+231-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+231-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+232            </intent-filter>
+233            <intent-filter>
+233-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+234                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+234-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+234-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+235            </intent-filter>
+236            <intent-filter>
+236-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+237                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+237-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+237-->[androidx.profileinstaller:profileinstaller:1.3.1] /Users/bozkarabekir/.gradle/caches/transforms-4/61712ba05cbed94f4d1b1f7ecfe2fa23/transformed/jetified-profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+238            </intent-filter>
+239        </receiver>
+240
+241        <service
+241-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/d80d558380c7a7070707752607dcd4a2/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:28:9-34:19
+242            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+242-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/d80d558380c7a7070707752607dcd4a2/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:29:13-103
+243            android:exported="false" >
+243-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/d80d558380c7a7070707752607dcd4a2/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:30:13-37
+244            <meta-data
+244-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/d80d558380c7a7070707752607dcd4a2/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:31:13-33:39
+245                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+245-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/d80d558380c7a7070707752607dcd4a2/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:32:17-94
+246                android:value="cct" />
+246-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/d80d558380c7a7070707752607dcd4a2/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:33:17-36
+247        </service>
+248        <service
+248-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:26:9-30:19
+249            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+249-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:27:13-117
+250            android:exported="false"
+250-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:28:13-37
+251            android:permission="android.permission.BIND_JOB_SERVICE" >
+251-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:29:13-69
+252        </service>
+253
+254        <receiver
+254-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:32:9-34:40
+255            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+255-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:33:13-132
+256            android:exported="false" />
+256-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/bozkarabekir/.gradle/caches/transforms-4/259c85d8882e5de22a5d1f0c120a8ed0/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:34:13-37
+257    </application>
+258
+259</manifest>

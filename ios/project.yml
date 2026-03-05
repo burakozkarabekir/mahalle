@@ -1,0 +1,82 @@
+name: Mahalle
+options:
+  bundleIdPrefix: com.mahalle
+  deploymentTarget:
+    iOS: "17.0"
+  developmentLanguage: tr
+  xcodeVersion: "15.0"
+
+packages: {}
+
+targets:
+  Mahalle:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: .
+        excludes:
+          - "*.md"
+          - "*.sh"
+          - "*.yml"
+          - "Tests"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Mahalle
+        CFBundleIdentifier: com.mahalle.app
+        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.0.0"
+        INFOPLIST_FILE: Info.plist
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [armv7]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocationWhenInUseUsageDescription: "Yakınınızdaki paylaşımları göstermek için konumunuza ihtiyaç duyuyoruz."
+        NSPhotoLibraryAddUsageDescription: "Paylaşımlarınıza görsel eklemek için fotoğraf kütüphanenize erişim gerekiyor."
+        NSPhotoLibraryUsageDescription: "Paylaşımlarınıza görsel eklemek için fotoğraf kütüphanenize erişim gerekiyor."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahalle.app
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited)"
+    capabilities:
+      - CloudKit
+      - Push Notifications
+      - Background Modes:
+          - remote-notification
+    dependencies: []
+
+  MahalleTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - Tests
+    dependencies:
+      - target: Mahalle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mahalle.appTests
+        SWIFT_VERSION: "5.9"
+
+schemes:
+  Mahalle:
+    build:
+      targets:
+        Mahalle: all
+    test:
+      targets:
+        - MahalleTests
+    run:
+      config: Debug
+

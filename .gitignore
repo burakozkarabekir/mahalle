@@ -1,0 +1,11 @@
+# Heap dumps
+*.hprof
+
+# Gradle caches
+.gradle/
+
+# Claude session files
+.claude/
+
+# OS
+.DS_Store

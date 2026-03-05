@@ -1,0 +1,69 @@
+/* App */
+"app.name" = "Mahalle";
+
+/* Tabs */
+"tab.map" = "Harita";
+"tab.feed" = "Akış";
+"tab.profile" = "Profil";
+
+/* Categories */
+"category.lostFound" = "Kayıp & Buluntu";
+"category.warning" = "Uyarı";
+"category.event" = "Etkinlik";
+"category.help" = "Yardım";
+"category.complaint" = "Şikayet";
+
+/* Buttons */
+"button.publish" = "Yayınla";
+"button.comment" = "Yorum Yap";
+"button.report" = "Şikayet Et";
+"button.block" = "Engelle";
+"button.cancel" = "İptal";
+"button.save" = "Kaydet";
+"button.edit" = "Düzenle";
+"button.start" = "Başla";
+"button.continue" = "Devam";
+
+/* Errors */
+"error.rateLimit" = "Günlük paylaşım limitine ulaştınız (3 paylaşım/gün)";
+"error.profanity" = "Paylaşımınız uygunsuz içerik içeriyor";
+"error.imageTooLarge" = "Görsel çok büyük (maksimum 3 MB)";
+"error.syncFailed" = "Yayınlanamadı, tekrar dene";
+"error.postNotFound" = "Gönderi bulunamadı";
+"error.locationRequired" = "Konum bilgisi alınamadı";
+
+/* Messages */
+"message.postReported" = "Gönderi şikayet edildi";
+"message.userBlocked" = "Kullanıcı engellendi";
+"message.newPosts" = "Yeni Gönderiler";
+"message.newPostsNearby" = "Yakınınızda yeni paylaşımlar var";
+
+/* Empty States */
+"empty.noPosts" = "Henüz paylaşım yok";
+"empty.noPostsMessage" = "Yakınınızdaki paylaşımları görmek için konum izni verin";
+"empty.noComments" = "Henüz yorum yok";
+
+/* Onboarding */
+"onboarding.page1.title" = "Yakınındaki paylaşımları gör";
+"onboarding.page1.description" = "Mahallendeki komşuların paylaşımlarını haritada gör ve keşfet";
+"onboarding.page2.title" = "Anonim kal";
+"onboarding.page2.description" = "Kimliğini paylaşmadan mahallendeki paylaşımlara katıl";
+"onboarding.page3.title" = "Topluluğu güvenli tut";
+"onboarding.page3.description" = "Uygunsuz içerikleri bildir, topluluğumuzu birlikte koruyalım";
+
+/* Content Rules */
+"rules.title" = "Topluluk Kuralları";
+"rules.accept" = "Kuralları Kabul Ediyorum";
+"rules.respectful" = "Saygılı ve nazik olun";
+"rules.truthful" = "Gerçek bilgiler paylaşın";
+"rules.noPersonalInfo" = "Kişisel bilgileri paylaşmayın";
+"rules.noInappropriate" = "Uygunsuz içerik paylaşmayın";
+"rules.noSpam" = "Spam veya reklam yapmayın";
+"rules.noHarassment" = "Başkalarını rahatsız etmeyin";
+
+/* Time */
+"time.justNow" = "Az önce";
+"time.minutesAgo" = "%d dakika önce";
+"time.hoursAgo" = "%d saat önce";
+"time.daysAgo" = "%d gün önce";
+
