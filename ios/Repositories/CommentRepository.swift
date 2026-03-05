@@ -2,6 +2,7 @@ import Foundation
 import CoreData
 import CloudKit
 
+@MainActor
 class CommentRepository: ObservableObject {
     static let shared = CommentRepository()
     

@@ -3,6 +3,7 @@ import CoreData
 import CoreLocation
 import CloudKit
 
+@MainActor
 class PostRepository: ObservableObject {
     static let shared = PostRepository()
     
@@ -98,15 +99,8 @@ class PostRepository: ObservableObject {
             throw PostRepositoryError.profanityDetected
         }
         
-        // Downscale image if needed
-        var processedImageData: Data? = imageData
-        if let imageData = imageData {
-            do {
-                processedImageData = try ImageService.shared.downscaleImage(imageData)
-            } catch {
-                throw PostRepositoryError.imageProcessingFailed(error)
-            }
-        }
+        // Image is already processed by the caller (CreatePostViewModel)
+        let processedImageData = imageData
         
         // Save to CoreData first (optimistic UI)
         let entity = PostEntity(context: context)

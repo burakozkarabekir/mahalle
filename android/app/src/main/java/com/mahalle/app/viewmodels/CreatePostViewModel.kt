@@ -95,8 +95,17 @@ class CreatePostViewModel(application: Application) : AndroidViewModel(applicati
     }
     
     private fun detectLocation() {
-        // TODO: Implement location detection and reverse geocoding
+        viewModelScope.launch {
+            val location = locationService.getLastKnownLocation()
+            if (location != null) {
+                _detectedLatitude = location.latitude
+                _detectedLongitude = location.longitude
+            }
+        }
     }
+
+    private var _detectedLatitude: Double = 41.0082
+    private var _detectedLongitude: Double = 28.9784
     
     fun publish(onSuccess: () -> Unit) {
         viewModelScope.launch {
@@ -123,8 +132,8 @@ class CreatePostViewModel(application: Application) : AndroidViewModel(applicati
                     category = _selectedCategory.value,
                     city = _selectedCity.value,
                     neighborhood = _selectedNeighborhood.value,
-                    latitude = 41.0082, // TODO: Get from location service
-                    longitude = 28.9784,
+                    latitude = _detectedLatitude,
+                    longitude = _detectedLongitude,
                     radiusMeters = _radiusMeters.value,
                     imageAssetId = null,
                     upvotes = 0,

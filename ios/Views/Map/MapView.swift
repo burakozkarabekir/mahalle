@@ -4,7 +4,7 @@ import CoreLocation
 
 struct MapView: View {
     @StateObject private var viewModel = MapViewModel()
-    @StateObject private var locationService = LocationService.shared
+    @ObservedObject private var locationService = LocationService.shared
     @State private var showCreatePost = false
     @State private var selectedPost: Post?
     @State private var showPostDetail = false
@@ -167,9 +167,12 @@ struct MapView: View {
     
     private func updateRegion() {
         if let location = locationService.currentLocation {
+            // Adapt span to match selected radius
+            let radiusDegrees = Double(viewModel.radiusMeters) / 111000.0
+            let span = max(radiusDegrees * 2.5, 0.01)
             region = MKCoordinateRegion(
                 center: location.coordinate,
-                span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                span: MKCoordinateSpan(latitudeDelta: span, longitudeDelta: span)
             )
         }
     }

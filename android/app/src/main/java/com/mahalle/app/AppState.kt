@@ -28,5 +28,14 @@ class AppState(private val context: Context) {
         hasAcceptedContentRules = true
         prefs.edit().putBoolean("hasAcceptedContentRules", true).apply()
     }
+
+    fun resetOnboarding() {
+        hasCompletedOnboarding = false
+        hasAcceptedContentRules = false
+        prefs.edit()
+            .putBoolean("hasCompletedOnboarding", false)
+            .putBoolean("hasAcceptedContentRules", false)
+            .apply()
+    }
 }
 

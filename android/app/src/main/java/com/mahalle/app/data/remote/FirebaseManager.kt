@@ -104,6 +104,39 @@ object FirebaseManager {
         }.await()
     }
 
+    suspend fun deleteUserPosts(userId: String) {
+        val posts = db.collection(POSTS_COLLECTION)
+            .whereEqualTo("userId", userId)
+            .get()
+            .await()
+        val batch = db.batch()
+        for (doc in posts.documents) {
+            batch.delete(doc.reference)
+            // Delete associated image if exists
+            val imageUrl = doc.getString("imageAssetId")
+            if (!imageUrl.isNullOrEmpty()) {
+                try { storage.getReferenceFromUrl(imageUrl).delete().await() } catch (_: Exception) {}
+            }
+        }
+        batch.commit().await()
+    }
+
+    suspend fun reportPost(postId: String, reason: String): Boolean {
+        val postRef = db.collection(POSTS_COLLECTION).document(postId)
+        return db.runTransaction { transaction ->
+            val snapshot = transaction.get(postRef)
+            val currentReports = snapshot.getLong("reports") ?: 0L
+            transaction.update(
+                postRef,
+                mapOf(
+                    "reports" to (currentReports + 1),
+                    "lastReportReason" to reason
+                )
+            )
+            true
+        }.await()
+    }
+
     // User Functions
     suspend fun getUser(userId: String): User? {
         return db.collection(USERS_COLLECTION).document(userId)

@@ -58,6 +58,16 @@ class LocationService(context: Context) {
         }
     }
     
+    @SuppressLint("MissingPermission")
+    suspend fun getLastKnownLocation(): Location? {
+        if (!hasLocationPermission()) return null
+        return try {
+            fusedLocationClient.lastLocation.await()
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     fun hasLocationPermission(): Boolean {
         return ContextCompat.checkSelfPermission(
             appContext,

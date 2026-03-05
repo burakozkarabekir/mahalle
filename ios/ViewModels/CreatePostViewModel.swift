@@ -84,7 +84,12 @@ class CreatePostViewModel: ObservableObject {
             errorMessage = "Başlık ve içerik gereklidir"
             return
         }
-        
+
+        guard title.count <= 100 else {
+            errorMessage = "Başlık en fazla 100 karakter olabilir"
+            return
+        }
+
         guard body.count <= 500 else {
             errorMessage = "İçerik en fazla 500 karakter olabilir"
             return

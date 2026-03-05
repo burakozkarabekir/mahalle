@@ -33,6 +33,11 @@ class PostRepository(context: Context) {
         return FirebaseManager.upvotePost(postId, userId)
     }
 
+    suspend fun deleteAllPosts() {
+        val userId = userIdentityService.getOrCreateUserId()
+        FirebaseManager.deleteUserPosts(userId)
+    }
+
     suspend fun seedSamplePosts(
         city: String = "İstanbul",
         neighborhood: String = "Kadıköy",

@@ -5,11 +5,12 @@ struct PostDetailView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showReportAlert = false
     @State private var showBlockAlert = false
-    
+    @State private var showReportReasonPicker = false
+
     init(post: Post) {
         _viewModel = StateObject(wrappedValue: PostDetailViewModel(post: post))
     }
-    
+
     var body: some View {
         NavigationView {
             ScrollView {
@@ -37,10 +38,10 @@ struct PostDetailView: View {
                                     .foregroundColor(NeoTheme.textSecondary)
                             }
                         }
-                        
+
                         Text(viewModel.post.title)
                             .font(.system(.title2, design: .rounded).weight(.bold))
-                        
+
                         Text(viewModel.post.body)
                             .font(.system(.body, design: .rounded))
                             .foregroundColor(.primary.opacity(0.85))
@@ -48,7 +49,7 @@ struct PostDetailView: View {
                     .padding(18)
                     .neoCard(cornerRadius: 22)
                     .padding(.horizontal)
-                    
+
                     // Image if available
                     if viewModel.post.imageAssetId != nil {
                         PostImage(postId: viewModel.post.id)
@@ -56,7 +57,7 @@ struct PostDetailView: View {
                             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                             .padding(.horizontal)
                     }
-                    
+
                     HStack(spacing: 20) {
                         Button(action: {
                             Task {
@@ -71,9 +72,9 @@ struct PostDetailView: View {
                         }
                         .buttonStyle(NeoGhostButtonStyle())
                         .disabled(viewModel.isUpvoting)
-                        
+
                         Spacer()
-                        
+
                         Text(TimeAgo.format(viewModel.post.createdAt))
                             .font(.system(.caption, design: .rounded))
                             .foregroundColor(NeoTheme.textSecondary)
@@ -81,11 +82,25 @@ struct PostDetailView: View {
                     .padding(14)
                     .neoCard(cornerRadius: 18)
                     .padding(.horizontal)
-                    
+
+                    // Error/success message banner
+                    if let message = viewModel.errorMessage {
+                        HStack(spacing: 8) {
+                            Image(systemName: "info.circle.fill")
+                                .foregroundColor(.orange)
+                            Text(message)
+                                .font(.system(.caption, design: .rounded).weight(.medium))
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .neoCard(cornerRadius: 12)
+                        .padding(.horizontal)
+                    }
+
                     Text("Yorumlar")
                         .font(.system(.headline, design: .rounded).weight(.bold))
                         .padding(.horizontal)
-                    
+
                     HStack {
                         TextField("Yorum yaz...", text: $viewModel.newCommentText, axis: .vertical)
                             .font(.system(.subheadline, design: .rounded))
@@ -93,7 +108,7 @@ struct PostDetailView: View {
                             .lineLimit(3...6)
                             .padding(12)
                             .neoInset(cornerRadius: 14)
-                        
+
                         Button(action: {
                             Task {
                                 await viewModel.addComment()
@@ -106,7 +121,7 @@ struct PostDetailView: View {
                         .disabled(viewModel.newCommentText.trimmingCharacters(in: .whitespaces).isEmpty || viewModel.isLoading)
                     }
                     .padding(.horizontal)
-                    
+
                     // Comments list
                     if viewModel.isLoading && viewModel.comments.isEmpty {
                         ProgressView()
@@ -132,11 +147,11 @@ struct PostDetailView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Menu {
                         Button(role: .destructive, action: {
-                            showReportAlert = true
+                            showReportReasonPicker = true
                         }) {
                             Label("Şikayet Et", systemImage: "exclamationmark.triangle")
                         }
-                        
+
                         Button(role: .destructive, action: {
                             showBlockAlert = true
                         }) {
@@ -147,15 +162,23 @@ struct PostDetailView: View {
                     }
                 }
             }
-            .alert("Gönderiyi Şikayet Et", isPresented: $showReportAlert) {
-                Button("İptal", role: .cancel) {}
-                Button("Şikayet Et", role: .destructive) {
-                    Task {
-                        await viewModel.report()
-                    }
+            .confirmationDialog("Şikayet Nedeni", isPresented: $showReportReasonPicker, titleVisibility: .visible) {
+                Button("Spam veya Reklam") {
+                    Task { await viewModel.report(reason: "spam") }
                 }
-            } message: {
-                Text("Bu gönderiyi şikayet etmek istediğinize emin misiniz?")
+                Button("Uygunsuz İçerik") {
+                    Task { await viewModel.report(reason: "inappropriate") }
+                }
+                Button("Nefret Söylemi") {
+                    Task { await viewModel.report(reason: "hate_speech") }
+                }
+                Button("Yanlış Bilgi") {
+                    Task { await viewModel.report(reason: "misinformation") }
+                }
+                Button("Taciz / Zorbalık") {
+                    Task { await viewModel.report(reason: "harassment") }
+                }
+                Button("İptal", role: .cancel) {}
             }
             .alert("Kullanıcıyı Engelle", isPresented: $showBlockAlert) {
                 Button("İptal", role: .cancel) {}
@@ -175,7 +198,7 @@ struct PostDetailView: View {
 
 struct CommentRow: View {
     let comment: Comment
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(comment.body)

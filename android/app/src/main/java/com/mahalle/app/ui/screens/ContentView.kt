@@ -112,7 +112,16 @@ fun ContentView() {
         ) {
             CreatePostView(
                 onDismiss = { showCreatePost = false },
-                onPublished = { /* Refresh feed */ }
+                onPublished = {
+                    showCreatePost = false
+                    navController.navigate(Screen.Feed.route) {
+                        popUpTo(navController.graph.findStartDestination().id) {
+                            saveState = true
+                        }
+                        launchSingleTop = true
+                        restoreState = false
+                    }
+                }
             )
         }
     }

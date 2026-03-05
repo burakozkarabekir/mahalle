@@ -3,17 +3,20 @@ package com.mahalle.app.ui.screens.onboarding
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.accompanist.pager.*
 import kotlinx.coroutines.launch
 
 data class OnboardingPage(
@@ -22,7 +25,6 @@ data class OnboardingPage(
     val description: String
 )
 
-@OptIn(ExperimentalPagerApi::class)
 @Composable
 fun OnboardingView(onComplete: () -> Unit) {
     val pages = remember {
@@ -44,8 +46,8 @@ fun OnboardingView(onComplete: () -> Unit) {
             )
         )
     }
-    
-    val pagerState = rememberPagerState()
+
+    val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
 
     Box(
@@ -57,13 +59,12 @@ fun OnboardingView(onComplete: () -> Unit) {
             modifier = Modifier.fillMaxSize()
         ) {
             HorizontalPager(
-                count = pages.size,
                 state = pagerState,
                 modifier = Modifier.weight(1f)
             ) { page ->
                 OnboardingPageView(pages[page])
             }
-            
+
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -71,18 +72,31 @@ fun OnboardingView(onComplete: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                HorizontalPagerIndicator(
-                    pagerState = pagerState,
-                    activeColor = MaterialTheme.colorScheme.primary,
-                    inactiveColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
-                )
-                
+                // Page indicator dots
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    repeat(pages.size) { index ->
+                        Box(
+                            modifier = Modifier
+                                .size(if (pagerState.currentPage == index) 10.dp else 8.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (pagerState.currentPage == index)
+                                        MaterialTheme.colorScheme.primary
+                                    else
+                                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
+                                )
+                        )
+                    }
+                }
+
                 Button(
                     onClick = {
                         if (pagerState.currentPage == pages.size - 1) {
                             onComplete()
                         } else {
-                            // Move to next page
                             scope.launch {
                                 pagerState.animateScrollToPage(pagerState.currentPage + 1)
                             }
@@ -94,7 +108,7 @@ fun OnboardingView(onComplete: () -> Unit) {
                         .height(50.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFF007AFF)
+                        containerColor = MaterialTheme.colorScheme.primary
                     )
                 ) {
                     Text(
@@ -120,14 +134,14 @@ fun OnboardingPageView(page: OnboardingPage) {
         verticalArrangement = Arrangement.Center
     ) {
         Spacer(modifier = Modifier.weight(1f))
-        
+
         Text(
             text = page.icon,
             fontSize = 80.sp
         )
-        
+
         Spacer(modifier = Modifier.height(24.dp))
-        
+
         Text(
             text = page.title,
             style = MaterialTheme.typography.headlineLarge.copy(
@@ -135,17 +149,16 @@ fun OnboardingPageView(page: OnboardingPage) {
             ),
             textAlign = TextAlign.Center
         )
-        
+
         Spacer(modifier = Modifier.height(24.dp))
-        
+
         Text(
             text = page.description,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             textAlign = TextAlign.Center
         )
-        
+
         Spacer(modifier = Modifier.weight(1f))
     }
 }
-

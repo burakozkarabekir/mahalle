@@ -9,7 +9,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -17,18 +16,17 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun ContentRulesView(onAccepted: () -> Unit) {
-    var hasScrolled by remember { mutableStateOf(false) }
+    var hasScrolledToBottom by remember { mutableStateOf(false) }
     val scrollState = rememberScrollState()
-    
-    // iOS'taki gibi onAppear'da direkt aktif et
-    LaunchedEffect(Unit) {
-        hasScrolled = true
-    }
-    
-    // Ayrıca scroll yapıldığında da aktif et
-    LaunchedEffect(scrollState.value) {
-        if (scrollState.canScrollForward || scrollState.value > 0) {
-            hasScrolled = true
+
+    // Detect when user has scrolled near the bottom
+    LaunchedEffect(scrollState.value, scrollState.maxValue) {
+        if (scrollState.maxValue > 0 && scrollState.value >= scrollState.maxValue - 50) {
+            hasScrolledToBottom = true
+        }
+        // If content fits without scrolling, enable immediately
+        if (scrollState.maxValue == 0) {
+            hasScrolledToBottom = true
         }
     }
 
@@ -40,12 +38,12 @@ fun ContentRulesView(onAccepted: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         Spacer(modifier = Modifier.height(40.dp))
-        
+
         Text(
             text = "📋",
             fontSize = 64.sp
         )
-        
+
         Text(
             text = "Topluluk Kuralları",
             style = MaterialTheme.typography.headlineLarge.copy(
@@ -53,7 +51,7 @@ fun ContentRulesView(onAccepted: () -> Unit) {
             ),
             textAlign = TextAlign.Center
         )
-        
+
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -68,25 +66,34 @@ fun ContentRulesView(onAccepted: () -> Unit) {
             RuleItem(icon = "❌", text = "Uygunsuz içerik paylaşmayın")
             RuleItem(icon = "❌", text = "Spam veya reklam yapmayın")
             RuleItem(icon = "❌", text = "Başkalarını rahatsız etmeyin")
+            RuleItem(icon = "🚫", text = "Nefret söylemi ve ayrımcılık yasaktır")
+            RuleItem(icon = "🔒", text = "Başkalarının kişisel bilgilerini paylaşmayın")
         }
-        
+
+        if (!hasScrolledToBottom) {
+            Text(
+                text = "Devam etmek için kuralları sonuna kadar okuyun",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+            )
+        }
+
         Button(
             onClick = onAccepted,
-            enabled = hasScrolled,
+            enabled = hasScrolledToBottom,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(50.dp),
             shape = RoundedCornerShape(12.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = if (hasScrolled) Color(0xFF007AFF) else Color.Gray,
-                disabledContainerColor = Color.Gray
+                containerColor = MaterialTheme.colorScheme.primary,
+                disabledContainerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
             )
         ) {
             Text(
                 text = "Kuralları Kabul Ediyorum",
                 style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.White
+                    fontWeight = FontWeight.SemiBold
                 )
             )
         }
@@ -110,4 +117,3 @@ fun RuleItem(icon: String, text: String) {
         )
     }
 }
-

@@ -6,15 +6,16 @@ struct ProfileView: View {
     @StateObject private var viewModel = ProfileViewModel()
     @State private var showSettings = false
     @State private var debugMessage: String?
+    @State private var showDeleteDataAlert = false
     @Environment(\.managedObjectContext) private var viewContext
-    
-    
+
+
     var body: some View {
         NavigationView {
             ZStack {
                 NeoTheme.screenBackground
                     .ignoresSafeArea()
-                
+
                 ScrollView {
                     VStack(spacing: 16) {
                         VStack(alignment: .leading, spacing: 12) {
@@ -35,7 +36,7 @@ struct ProfileView: View {
                                             .font(.system(.title2, design: .rounded).weight(.bold))
                                             .foregroundColor(.white)
                                     }
-                                
+
                                 VStack(alignment: .leading, spacing: 4) {
                                     if viewModel.isEditing {
                                         TextField("Takma ad", text: $viewModel.nickname)
@@ -44,6 +45,12 @@ struct ProfileView: View {
                                             .padding(.horizontal, 10)
                                             .padding(.vertical, 8)
                                             .neoInset(cornerRadius: 12)
+                                            .onChange(of: viewModel.nickname) { _, newValue in
+                                                // Limit nickname length
+                                                if newValue.count > 20 {
+                                                    viewModel.nickname = String(newValue.prefix(20))
+                                                }
+                                            }
                                     } else {
                                         Text(viewModel.user.nickname)
                                             .font(.system(.headline, design: .rounded).weight(.bold))
@@ -52,9 +59,9 @@ struct ProfileView: View {
                                         .font(.system(.caption, design: .rounded))
                                         .foregroundColor(NeoTheme.textSecondary)
                                 }
-                                
+
                                 Spacer()
-                                
+
                                 if viewModel.isEditing {
                                     Button("Kaydet") {
                                         viewModel.updateNickname()
@@ -70,7 +77,7 @@ struct ProfileView: View {
                         }
                         .padding(16)
                         .neoCard(cornerRadius: 24)
-                        
+
                         VStack(spacing: 12) {
                             Button(action: {
                                 showSettings = true
@@ -82,7 +89,49 @@ struct ProfileView: View {
                         }
                         .padding(16)
                         .neoCard(cornerRadius: 20)
-                        
+
+                        // Legal Section
+                        VStack(alignment: .leading, spacing: 12) {
+                            Text("Yasal")
+                                .font(.system(.headline, design: .rounded).weight(.bold))
+
+                            Link(destination: URL(string: "https://mahalle.app/privacy")!) {
+                                HStack {
+                                    Label("Gizlilik Politikası", systemImage: "hand.raised.fill")
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.caption)
+                                }
+                                .foregroundColor(.primary)
+                            }
+
+                            Divider()
+
+                            Link(destination: URL(string: "https://mahalle.app/terms")!) {
+                                HStack {
+                                    Label("Kullanım Koşulları", systemImage: "doc.text.fill")
+                                    Spacer()
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.caption)
+                                }
+                                .foregroundColor(.primary)
+                            }
+
+                            Divider()
+
+                            Button(action: {
+                                showDeleteDataAlert = true
+                            }) {
+                                HStack {
+                                    Label("Hesabımı ve Verilerimi Sil", systemImage: "trash.fill")
+                                    Spacer()
+                                }
+                                .foregroundColor(.red)
+                            }
+                        }
+                        .padding(16)
+                        .neoCard(cornerRadius: 20)
+
                         #if DEBUG
                         VStack(spacing: 12) {
                             Button(action: {
@@ -102,7 +151,7 @@ struct ProfileView: View {
                                     .frame(maxWidth: .infinity, alignment: .leading)
                             }
                             .buttonStyle(NeoPrimaryButtonStyle())
-                            
+
                             if let debugMessage = debugMessage {
                                 Text(debugMessage)
                                     .font(.system(.caption, design: .rounded).weight(.semibold))
@@ -113,7 +162,7 @@ struct ProfileView: View {
                         .padding(16)
                         .neoCard(cornerRadius: 20)
                         #endif
-                        
+
                         HStack {
                             Text("Versiyon")
                             Spacer()
@@ -132,6 +181,14 @@ struct ProfileView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
+            .alert("Hesabımı Sil", isPresented: $showDeleteDataAlert) {
+                Button("İptal", role: .cancel) {}
+                Button("Tüm Verileri Sil", role: .destructive) {
+                    viewModel.deleteAllData(context: viewContext)
+                }
+            } message: {
+                Text("Tüm verileriniz (paylaşımlar, yorumlar, profil bilgileri) kalıcı olarak silinecektir. Bu işlem geri alınamaz.")
+            }
             .onAppear {
                 viewModel.refresh()
             }
@@ -142,7 +199,7 @@ struct ProfileView: View {
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
-    
+
     var body: some View {
         NavigationView {
             List {
@@ -152,6 +209,18 @@ struct SettingsView: View {
                         dismiss()
                     }) {
                         Text("Onboarding'i Tekrar Göster")
+                    }
+                }
+
+                Section("Destek") {
+                    Link(destination: URL(string: "mailto:destek@mahalle.app")!) {
+                        HStack {
+                            Label("Destek", systemImage: "envelope.fill")
+                            Spacer()
+                            Image(systemName: "arrow.up.right")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
                     }
                 }
             }

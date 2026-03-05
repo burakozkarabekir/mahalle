@@ -29,6 +29,10 @@ class FeedViewModel: ObservableObject {
     private func setupLocationObserver() {
         locationService.$currentLocation
             .compactMap { $0 }
+            .debounce(for: .seconds(3), scheduler: RunLoop.main)
+            .removeDuplicates { old, new in
+                old.distance(from: new) < 100 // ignore moves < 100m
+            }
             .sink { [weak self] location in
                 Task { @MainActor in
                     await self?.loadPosts(center: location)

@@ -67,6 +67,24 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
         _nickname.value = _user.value.username
     }
 
+    fun deleteAllData() {
+        viewModelScope.launch {
+            try {
+                postRepository.deleteAllPosts()
+                _user.value = User(
+                    id = userIdentityService.getOrCreateUserId(),
+                    username = "Komşu",
+                    createdAt = "2024"
+                )
+                _nickname.value = "Komşu"
+                _userPosts.value = emptyList()
+                _debugMessage.value = "Tüm veriler silindi"
+            } catch (e: Exception) {
+                _debugMessage.value = "Veriler silinemedi: ${e.localizedMessage ?: "hata"}"
+            }
+        }
+    }
+
     fun seedSamplePosts() {
         viewModelScope.launch {
             _debugMessage.value = null

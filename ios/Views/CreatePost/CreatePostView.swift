@@ -149,7 +149,10 @@ struct CreatePostView: View {
                     .disabled(viewModel.isLoading || viewModel.title.trimmingCharacters(in: .whitespaces).isEmpty || viewModel.body.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
-            .alert("Hata", isPresented: .constant(viewModel.errorMessage != nil)) {
+            .alert("Hata", isPresented: Binding(
+                get: { viewModel.errorMessage != nil },
+                set: { if !$0 { viewModel.errorMessage = nil } }
+            )) {
                 Button("Tamam", role: .cancel) {
                     viewModel.errorMessage = nil
                 }

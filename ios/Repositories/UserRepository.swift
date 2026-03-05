@@ -2,6 +2,7 @@ import Foundation
 import CoreData
 import CloudKit
 
+@MainActor
 class UserRepository: ObservableObject {
     static let shared = UserRepository()
     
